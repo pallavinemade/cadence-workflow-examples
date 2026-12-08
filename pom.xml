@@ -36,6 +36,11 @@
 		</dependency>
 
 		<dependency>
+			<groupId>com.uber.cadence</groupId>
+			<artifactId>cadence-client</artifactId>
+			<version>4.0.0</version>
+		</dependency>
+		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
 			<optional>true</optional>

@@ -1,0 +1,35 @@
+services:
+  cassandra:
+    image: cassandra:4.1.1
+    ports:
+      - "9042:9042"
+    environment:
+      MAX_HEAP_SIZE: 256M
+      HEAP_NEWSIZE: 128M
+    healthcheck:
+      test: ["CMD", "cqlsh", "-u", "cassandra", "-p", "cassandra", "-e", "describe keyspaces"]
+      interval: 15s
+      timeout: 30s
+      retries: 10
+
+  cadence:
+    image: ubercadence/server:master-auto-setup
+    ports:
+      - "7833:7833"
+      - "7933:7933"
+    environment:
+      CASSANDRA_SEEDS: cassandra
+      DYNAMIC_CONFIG_FILE_PATH: dynamicconfig/development.yaml
+      LOG_LEVEL: debug
+    depends_on:
+      cassandra:
+        condition: service_healthy
+
+  cadence-web:
+    image: ubercadence/web:latest
+    ports:
+      - "8088:8088"
+    environment:
+      CADENCE_GRPC_PEERS: cadence:7833
+    depends_on:
+      - cadence
